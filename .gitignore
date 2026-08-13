@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+Backend/node_modules/
+
+# Environment variables / secrets
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local project data
+Backend/users.json
+Backend/inputs.json
+Backend/timetables.json

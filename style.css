@@ -1,0 +1,150 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Main Title Styling */
+.main-title {
+  font-size: 3.5rem;       /* bada size */
+  text-transform: uppercase;
+  animation: zoomIn 1.5s ease-in-out;
+  text-shadow: 3px 3px 15px rgba(0,0,0,0.5);
+}
+
+/* Animate zoom + fade */
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Button Hover Effect */
+button {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+/* Login Box Animation */
+.login-box {
+  animation: slideIn 1s ease-in-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Button Hover */
+button {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(79, 70, 229, 0.6); /* Indigo Glow */
+}
+
+/* Dashboard Box Animation */
+.dashboard-box {
+  animation: fadeSlide 1.2s ease-in-out;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gradient Button */
+.btn-gradient {
+  background: linear-gradient(90deg, #4f46e5, #9333ea);
+  color: white;
+  border: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-gradient:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(79, 70, 229, 0.6);
+}
+
+/* Timetable Box Animation */
+.timetable-box {
+  animation: fadeZoom 1.2s ease-in-out;
+}
+
+@keyframes fadeZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Keep earlier global styles (fonts, main-title, gradient button, etc.) */
+
+/* Timetable Box Animation */
+.timetable-box {
+  animation: fadeZoom 1s cubic-bezier(.2,.9,.2,1);
+}
+
+/* Fade + Zoom */
+@keyframes fadeZoom {
+  from { opacity: 0; transform: scale(0.95) translateY(-10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Table styling similar to college format */
+.timetable-college th, .timetable-college td {
+  font-size: 0.98rem;
+  padding: 12px;
+  border: 1px solid #222;
+  vertical-align: middle;
+}
+
+/* Dark header */
+.timetable-college thead {
+  background-color: #212529;
+  color: #fff;
+}
+
+/* Buttons */
+.btn-outline-indigo {
+  background: transparent;
+  color: #4f46e5;
+  border: 2px solid rgba(79,70,229,0.9);
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: transform .18s, box-shadow .18s;
+}
+.btn-outline-indigo:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(79,70,229,0.2); }
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .timetable-college th, .timetable-college td { font-size: 0.86rem; padding: 8px; }
+}
+
+
+
