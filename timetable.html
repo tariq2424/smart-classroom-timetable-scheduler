@@ -180,7 +180,7 @@ if (!saved || !Array.isArray(saved.options) || saved.options.length===0) {
   // ✅ Live Classroom Status
   async function fetchLiveStatus(){
     try{
-      const res = await fetch("http://127.0.0.1:5000/api/live-status");
+      const res = await fetch("https://smart-classroom-timetable-scheduler-runv.onrender.com/api/live-status");
       const data = await res.json();
       const statusDiv = document.getElementById("liveStatus");
       if(data.rooms && Object.keys(data.rooms).length){

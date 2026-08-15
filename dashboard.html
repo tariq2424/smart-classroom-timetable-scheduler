@@ -158,34 +158,86 @@ async function saveAndGenerate(){
     branch: document.getElementById("branch").value || "",
     subjects
   };
-  const res = await fetch("http://127.0.0.1:5000/api/inputs/save", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(payload) });
-  const data = await res.json();
-  if (data.status === "ok"){
-    sessionStorage.setItem("lastInputsId", data.inputs_id);
-    const gen = await fetch("http://127.0.0.1:5000/api/generate", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ inputs_id: data.inputs_id }) });
-    const finalData = await gen.json();
-    sessionStorage.setItem("timetableOptionsObj", JSON.stringify(finalData));
-    window.location.href = "timetable.html";
-  } else {
-    alert("Failed to save inputs");
+const res = await fetch(
+  "https://smart-classroom-timetable-scheduler-runv.onrender.com/api/inputs/save",
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
   }
+);
+
+const data = await res.json();
+
+if (data.status === "ok") {
+  sessionStorage.setItem("lastInputsId", data.inputs_id);
+
+  const gen = await fetch(
+    "https://smart-classroom-timetable-scheduler-runv.onrender.com/api/generate",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ inputs_id: data.inputs_id })
+    }
+  );
+
+  const finalData = await gen.json();
+
+  sessionStorage.setItem(
+    "timetableOptionsObj",
+    JSON.stringify(finalData)
+  );
+
+  window.location.href = "timetable.html";
+} else {
+  alert("Failed to save inputs");
+}
 }
 
-async function loadLast(){
+async function loadLast() {
   const last = Number(sessionStorage.getItem("lastInputsId"));
-  if (!last){ alert("No last inputs saved in this browser session."); return; }
-  const res = await fetch(`http://127.0.0.1:5000/api/inputs/${last}`);
-  if (!res.ok){ alert("Failed to load saved inputs"); return; }
+
+  if (!last) {
+    alert("No last inputs saved in this browser session.");
+    return;
+  }
+
+  const res = await fetch(
+    `https://smart-classroom-timetable-scheduler-runv.onrender.com/api/inputs/${last}`
+  );
+
+  if (!res.ok) {
+    alert("Failed to load saved inputs");
+    return;
+  }
+
   const obj = await res.json();
-  document.getElementById("batchNames").value = (obj.batchNames || []).join(",");
-  document.getElementById("subGroups").value = obj.subGroupsPerBatch || 4;
-  document.getElementById("periods").value = obj.periods || 6;
-  document.getElementById("optionsCount").value = obj.optionsCount || 5;
-  document.getElementById("batchLabel").value = obj.batchLabel || "";
-  document.getElementById("semester").value = obj.semester || "";
-  document.getElementById("branch").value = obj.branch || "";
+
+  document.getElementById("batchNames").value =
+    (obj.batchNames || []).join(",");
+
+  document.getElementById("subGroups").value =
+    obj.subGroupsPerBatch || 4;
+
+  document.getElementById("periods").value =
+    obj.periods || 6;
+
+  document.getElementById("optionsCount").value =
+    obj.optionsCount || 5;
+
+  document.getElementById("batchLabel").value =
+    obj.batchLabel || "";
+
+  document.getElementById("semester").value =
+    obj.semester || "";
+
+  document.getElementById("branch").value =
+    obj.branch || "";
+
   subjects = Array.isArray(obj.subjects) ? obj.subjects : [];
+
   renderTable();
+
   alert("Loaded last saved inputs for editing.");
 }
 
