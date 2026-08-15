@@ -7,11 +7,151 @@
   <title>Dashboard - Smart Scheduler (Final)</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body{background:linear-gradient(90deg,#0f172a,#5b21b6);min-height:100vh}
-    .card{border-radius:14px}
-    .small{width:120px}
-  </style>
+<style>
+  body {
+    background: linear-gradient(90deg, #0f172a, #5b21b6);
+    min-height: 100vh;
+  }
+
+  .card {
+    border-radius: 14px;
+  }
+
+  .small {
+    width: 120px;
+  }
+
+  /* Subject input area */
+  .subject-input-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.5fr)
+                           minmax(90px, .6fr)
+                           minmax(160px, 1.2fr)
+                           minmax(120px, .8fr)
+                           minmax(180px, 1.3fr)
+                           auto
+                           auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .subject-input-row input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .subject-input-row .small {
+    width: 100%;
+  }
+
+  .subject-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Buttons */
+  .dashboard-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* =========================
+     MOBILE DASHBOARD
+  ========================= */
+  @media (max-width: 768px) {
+
+    body {
+      padding: 10px !important;
+      align-items: flex-start !important;
+    }
+
+    body > div {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 16px !important;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+    }
+
+    /* Top inputs */
+    .row.g-3 > div {
+      width: 100%;
+    }
+
+    /* Subject fields */
+    .subject-input-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .subject-input-row input {
+      width: 100% !important;
+      min-width: 0 !important;
+      height: 48px;
+    }
+
+    /* Subject name full width */
+    #subjectName {
+      grid-column: 1 / -1;
+    }
+
+    /* Faculty full width */
+    #subjectFaculty {
+      grid-column: 1 / -1;
+    }
+
+    /* Lab room full width */
+    #labRooms {
+      grid-column: 1 / -1;
+    }
+
+    /* Lab checkbox */
+    .subject-input-row .form-check {
+      padding-left: 28px;
+    }
+
+    /* Add button */
+    .subject-input-row .btn {
+      width: 100%;
+      height: 48px;
+    }
+
+    /* Subject table */
+    .subject-table-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .subject-table-wrapper table {
+      min-width: 850px;
+    }
+
+    /* Bottom buttons */
+    .dashboard-actions {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .dashboard-actions button {
+      width: 100%;
+      min-height: 52px;
+    }
+
+    /* Don't zoom buttons on mobile */
+    button:hover {
+      transform: none !important;
+    }
+
+    .form-control {
+      font-size: 16px;
+    }
+  }
+</style>
 </head>
 <body class="d-flex align-items-center justify-content-center p-4">
   <div class="bg-white p-4 w-100" style="max-width:1100px;border-radius:12px;">
@@ -30,25 +170,77 @@
 
     <hr>
     <h5>Add Subject (Lecture or Lab)</h5>
-    <div class="d-flex gap-2 mb-2 align-items-center">
-      <input id="subjectName" class="form-control" placeholder="Subject code e.g. WC(3171608)">
-      <input id="subjectInitial" class="form-control small" placeholder="INIT">
-      <input id="subjectFaculty" class="form-control" placeholder="Faculty name">
-      <input id="lectureRoom" class="form-control small" placeholder="Lecture Room">
-      <input id="labRooms" class="form-control" placeholder="Lab Rooms (comma for each pair)">
-      <div class="form-check">
-        <input id="isLab" class="form-check-input" type="checkbox" onchange="toggleLabMode()">
-        <label class="form-check-label">Lab?</label>
-      </div>
-      <button class="btn btn-primary" onclick="addOrUpdateSubject()">+ Add</button>
-    </div>
+   <div class="subject-input-row">
 
-    <table class="table table-bordered">
-      <thead class="table-secondary"><tr><th>Subject</th><th>Init</th><th>Faculty</th><th>LectureRoom</th><th>LabRooms</th><th>Type</th><th>Lect/wk</th><th>Action</th></tr></thead>
-      <tbody id="subjectTable"></tbody>
-    </table>
+          <input
+            id="subjectName"
+            class="form-control"
+            placeholder="Subject code e.g. WC(3171608)"
+          >
 
-    <div class="d-flex gap-2">
+          <input
+            id="subjectInitial"
+            class="form-control small"
+            placeholder="INIT"
+          >
+
+          <input
+            id="subjectFaculty"
+            class="form-control"
+            placeholder="Faculty name"
+          >
+
+          <input
+            id="lectureRoom"
+            class="form-control small"
+            placeholder="Lecture Room"
+          >
+
+          <input
+            id="labRooms"
+            class="form-control"
+            placeholder="Lab Rooms (comma for each pair)"
+          >
+
+          <div class="form-check">
+            <input
+              id="isLab"
+              class="form-check-input"
+              type="checkbox"
+              onchange="toggleLabMode()"
+            >
+            <label class="form-check-label">Lab?</label>
+          </div>
+
+          <button
+            class="btn btn-primary"
+            onclick="addOrUpdateSubject()"
+          >
+            + Add
+          </button>
+
+        </div>
+
+   <div class="subject-table-wrapper">
+  <table class="table table-bordered">
+    <thead class="table-secondary">
+      <tr>
+        <th>Subject</th>
+        <th>Init</th>
+        <th>Faculty</th>
+        <th>LectureRoom</th>
+        <th>LabRooms</th>
+        <th>Type</th>
+        <th>Lect/wk</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody id="subjectTable"></tbody>
+  </table>
+</div>
+
+    <div class="dashboard-actions">
       <button class="btn btn-success btn-lg" onclick="saveAndGenerate()">💾 Save Inputs & Generate Timetables</button>
       <button class="btn btn-outline-secondary" onclick="loadLast()">⤴ Load Last Inputs</button>
       <button class="btn btn-outline-danger" onclick="clearSubjects()">✖ Clear Subjects</button>

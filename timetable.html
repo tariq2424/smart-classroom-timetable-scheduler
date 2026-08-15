@@ -7,18 +7,265 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <style>
-    body{background:linear-gradient(90deg,#0f172a,#5b21b6);min-height:100vh;padding:24px}
-    .card{background:#fff;border-radius:12px;padding:18px;max-width:1100px;margin:0 auto}
-    .timetable-college th,.timetable-college td{font-size:.9rem;padding:8px;vertical-align:top;white-space:pre-line}
-    .heading{font-weight:700;text-align:center;font-family:Georgia,serif;margin-bottom:6px}
-    .hod-box{border:2px solid #000;width:220px;height:80px;display:inline-block;text-align:center;vertical-align:middle;padding-top:24px}
-    .init-table td{padding:6px}
-    .controls{display:flex;gap:8px;align-items:center;margin-bottom:12px}
-    .btn-gradient{background:linear-gradient(90deg,#2563eb,#7c3aed);color:white;font-weight:600;border:none}
-    .btn-gradient:hover{opacity:0.9}
-    #liveStatus{font-size:1rem; margin-bottom:8px;}
-  </style>
+ <style>
+
+  body {
+    background: linear-gradient(90deg, #0f172a, #5b21b6);
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    max-width: 1100px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .timetable-college {
+    width: 100%;
+  }
+
+  .timetable-college th,
+  .timetable-college td {
+    font-size: .9rem;
+    padding: 8px;
+    vertical-align: top;
+    white-space: pre-line;
+  }
+
+  .heading {
+    font-weight: 700;
+    text-align: center;
+    font-family: Georgia, serif;
+    margin-bottom: 12px;
+  }
+
+  .hod-box {
+    border: 2px solid #000;
+    width: 220px;
+    height: 80px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .init-table {
+    width: 100%;
+  }
+
+  .init-table td {
+    padding: 6px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .btn-gradient {
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    color: white;
+    font-weight: 600;
+    border: none;
+  }
+
+  .btn-gradient:hover {
+    opacity: .9;
+  }
+
+  #liveStatus {
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+
+  /* Faculty + HOD */
+  .faculty-section {
+    display: grid;
+    grid-template-columns: 60% 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .faculty-table-wrapper {
+    width: 100%;
+  }
+
+  /* =========================
+     MOBILE
+  ========================= */
+
+  @media (max-width: 768px) {
+
+    body {
+      padding: 8px !important;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .heading {
+      font-size: 1.5rem;
+      line-height: 1.3;
+    }
+
+    /* Option + date */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .controls > div {
+      width: 100%;
+    }
+
+    .controls .ms-auto {
+      margin-left: 0 !important;
+    }
+
+    /* Class / semester / branch */
+    .class-meta {
+      display: flex !important;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ==================================
+       LECTURE TABLE
+       NO HORIZONTAL SCROLL
+    ================================== */
+
+    .table-responsive {
+      overflow-x: visible !important;
+    }
+
+    .timetable-college {
+      width: 100% !important;
+      min-width: 0 !important;
+      border: none;
+    }
+
+    .timetable-college thead {
+      display: none;
+    }
+
+    .timetable-college,
+    .timetable-college tbody,
+    .timetable-college tr,
+    .timetable-college td {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .timetable-college tr.timetable-row {
+      margin-bottom: 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .timetable-college td {
+      display: grid !important;
+      grid-template-columns: 80px minmax(0, 1fr);
+      gap: 10px;
+      padding: 11px !important;
+      text-align: left !important;
+      border: none !important;
+      border-bottom: 1px solid #e5e7eb !important;
+      min-height: 46px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .timetable-college td:last-child {
+      border-bottom: none !important;
+    }
+
+    .timetable-college td::before {
+      content: attr(data-label);
+      font-weight: 700;
+      color: #111827;
+    }
+
+    /* Lab table */
+    .lab-table-wrapper {
+      overflow-x: visible !important;
+    }
+
+    .lab-table-wrapper table {
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+
+    .lab-table-wrapper th,
+    .lab-table-wrapper td {
+      font-size: .85rem;
+      padding: 8px !important;
+      word-break: break-word;
+    }
+
+    /* Faculty */
+    .faculty-section {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+    }
+
+    .faculty-table-wrapper {
+      width: 100%;
+    }
+
+    .init-table {
+      width: 100% !important;
+      table-layout: fixed;
+      font-size: .82rem;
+    }
+
+    .init-table th,
+    .init-table td {
+      padding: 7px !important;
+      word-break: break-word;
+    }
+
+    .hod-wrapper {
+      width: 100%;
+      text-align: center;
+    }
+
+    .hod-box {
+      width: 100%;
+      max-width: 280px;
+      height: 65px;
+    }
+
+    /* Download */
+    #downloadBtn {
+      width: 100%;
+      min-height: 50px;
+    }
+
+    /* Prevent hover enlargement on phone */
+    button:hover {
+      transform: none !important;
+    }
+  }
+
+</style>
 </head>
 <body>
   <div class="card" id="timetableCard">
@@ -34,7 +281,7 @@
     <!-- ✅ Live Classroom Status -->
     <div id="liveStatus" class="fw-bold text-success">Live Status: Checking...</div>
 
-    <div class="d-flex justify-content-between mb-2">
+    <div class="d-flex justify-content-between mb-2 class-meta"></div>
       <div><strong>CLASS:</strong> <span id="classLabel"></span></div>
       <div><strong>Semester:</strong> <span id="metaSemester"></span> &nbsp; <strong>Branch:</strong> <span id="metaBranch"></span></div>
     </div>
@@ -60,7 +307,7 @@
 
     <!-- Lab Section -->
     <div class="fw-bold mt-3 text-decoration-underline fs-5 text-danger">🔬 Lab Timetable (2-hour block)</div>
-    <div class="table-responsive mt-2">
+    <div class="table-responsive mt-2 lab-table-wrapper"></div>
       <table class="table table-bordered">
         <thead class="table-secondary"><tr><th>DAY</th><th>LAB ASSIGNMENTS (pair - subject - room)</th></tr></thead>
         <tbody id="labBody"></tbody>
@@ -68,17 +315,34 @@
     </div>
 
     <!-- Faculty Mapping -->
-    <div class="d-flex justify-content-between align-items-start mt-3">
-      <div style="width:60%">
-        <table class="table table-bordered init-table">
-          <thead class="table-secondary">
-            <tr><th>Initial</th><th>Faculty Name</th><th>Initial</th><th>Faculty Name</th></tr>
-          </thead>
-          <tbody id="facultyMap"></tbody>
-        </table>
-      </div>
-      <div><div class="hod-box">Head of Department</div></div>
+   <div class="faculty-section mt-3">
+
+  <div class="faculty-table-wrapper">
+
+    <table class="table table-bordered init-table">
+
+      <thead class="table-secondary">
+        <tr>
+          <th>Initial</th>
+          <th>Faculty Name</th>
+          <th>Initial</th>
+          <th>Faculty Name</th>
+        </tr>
+      </thead>
+
+      <tbody id="facultyMap"></tbody>
+
+    </table>
+
+  </div>
+
+  <div class="hod-wrapper">
+    <div class="hod-box">
+      Head of Department
     </div>
+  </div>
+
+</div>
 
     <!-- ✅ Download JPG Button -->
     <div class="text-center mt-4">
@@ -121,15 +385,41 @@ if (!saved || !Array.isArray(saved.options) || saved.options.length===0) {
     // Lecture
     const tbody = document.getElementById("timetableBody"); tbody.innerHTML = "";
     (opt.rows || []).forEach(row => {
-      const tr = document.createElement("tr");
-      const tdTime = document.createElement("td"); tdTime.innerHTML = `<b>${row.time || ""}</b>`; tr.appendChild(tdTime);
-      for (let d=0; d<5; d++){
-        const td = document.createElement("td");
-        td.innerHTML = (row.cells && row.cells[d]) ? row.cells[d] : "—";
-        tr.appendChild(td);
-      }
-      tbody.appendChild(tr);
-    });
+
+  const tr = document.createElement("tr");
+
+  /* Important for mobile card layout */
+  tr.className = "timetable-row";
+
+  /* TIME */
+  const tdTime = document.createElement("td");
+
+  tdTime.setAttribute("data-label", "TIME");
+
+  tdTime.innerHTML = `<b>${row.time || ""}</b>`;
+
+  tr.appendChild(tdTime);
+
+  /* MON - FRI */
+  const dayNames = ["MON", "TUE", "WED", "THU", "FRI"];
+
+  for (let d = 0; d < 5; d++) {
+
+    const td = document.createElement("td");
+
+    td.setAttribute("data-label", dayNames[d]);
+
+    td.innerHTML =
+      (row.cells && row.cells[d])
+        ? row.cells[d]
+        : "—";
+
+    tr.appendChild(td);
+  }
+
+  tbody.appendChild(tr);
+});
+   
 
     // Lab
     const labBody = document.getElementById("labBody"); labBody.innerHTML = "";
@@ -154,10 +444,21 @@ if (!saved || !Array.isArray(saved.options) || saved.options.length===0) {
     for (let i=0; i<facs.length; i+=2){
       const f1 = facs[i]; const f2 = facs[i+1];
       const tr = document.createElement("tr");
-      tr.innerHTML = `
-        ${f1 ? `<td>${f1.initial}</td><td>${f1.name}</td>` : `<td></td><td></td>`}
-        ${f2 ? `<td>${f2.initial}</td><td>${f2.name}</td>` : `<td></td><td></td>`}
-      `;
+     tr.innerHTML = `
+  ${
+    f1
+      ? `<td data-label="Initial">${f1.initial}</td>
+         <td data-label="Faculty">${f1.name}</td>`
+      : `<td></td><td></td>`
+  }
+
+  ${
+    f2
+      ? `<td data-label="Initial">${f2.initial}</td>
+         <td data-label="Faculty">${f2.name}</td>`
+      : `<td></td><td></td>`
+  }
+`;
       fm.appendChild(tr);
     }
   }
